@@ -18,7 +18,7 @@ A later check of every cited review found one misleading citation that the secon
 
 Built with Claude as a coding assistant.
 
-**What this does and does not show.** The questions cover one dataset and were written by the same team that built the agent, so they show that it handles the kinds of question it was designed for. A perfect score also means the test cannot show where the agent breaks. Harder questions written by someone else are the next step. The LLM complaint tagger has not been scored yet.
+**What this does and does not show.** The questions cover one dataset and were written with the same AI assistant that helped build the agent, so they show that it handles the kinds of question it was designed for. A perfect score also means the test cannot show where the agent breaks. Harder questions written by someone else are the next step. The LLM complaint tagger has not been scored yet.
 
 ### How the test improved
 
