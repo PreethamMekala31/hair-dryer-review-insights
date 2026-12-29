@@ -2,6 +2,8 @@
 
 ![Project thumbnail](assets/thumbnail.png)
 
+**[Try the live demo](https://hair-dryer-review-agent.streamlit.app)**
+
 Ask a product question in plain English. The agent queries a database of 11,112 Amazon hair dryer reviews, retrieves and reads the relevant ones, and answers with citations. Code and a second model then check its answer.
 
 ## Results
