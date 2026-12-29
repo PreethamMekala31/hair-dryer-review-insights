@@ -4,6 +4,8 @@ import re
 import sqlite3
 import subprocess
 import sys
+import threading
+from datetime import datetime, timezone
 from pathlib import Path
 
 import streamlit as st
@@ -14,6 +16,7 @@ from agent import ask  # noqa: E402
 from config import DB  # noqa: E402
 
 LIMIT = int(os.environ.get("QUESTIONS_PER_VISIT", 5))
+DAILY_LIMIT = int(os.environ.get("QUESTIONS_PER_DAY", 40))    # for all visitors together
 EXAMPLES = ["Which dryer gets the most safety complaints, and does that hold for verified buyers?",
             "What do customers say about retractable cords? Cite examples.",
             "What percent of buyers returned their dryer?"]
@@ -28,6 +31,24 @@ def prepare():
     if not DB.exists():
         subprocess.run([sys.executable, str(ROOT / "run.py")], check=True)
     return True
+
+
+@st.cache_resource
+def usage():
+    """One counter shared by every visitor. It starts again if the app restarts."""
+    return {"day": None, "count": 0, "lock": threading.Lock()}
+
+
+def take_daily_slot():
+    """Count one question against today's limit. Returns False when the limit is reached."""
+    counter, today = usage(), datetime.now(timezone.utc).date()
+    with counter["lock"]:
+        if counter["day"] != today:
+            counter["day"], counter["count"] = today, 0
+        if counter["count"] >= DAILY_LIMIT:
+            return False
+        counter["count"] += 1
+        return True
 
 
 def api_key():
@@ -55,6 +76,9 @@ if st.button("Ask", type="primary") and question.strip():
     if asked >= LIMIT:
         st.warning(f"This demo allows {LIMIT} questions per visit.")
         st.stop()
+    if not take_daily_slot():
+        st.warning("This demo has reached its limit for today. Please try again tomorrow, or see the sample answers on GitHub.")
+        st.stop()
     st.session_state["asked"] = asked + 1
     with st.status("Working on it", expanded=True) as status:
         try:
@@ -80,7 +104,7 @@ if st.button("Ask", type="primary") and question.strip():
             for i in ids:
                 row = con.execute("SELECT title, star_rating, verified, review_date, headline, body FROM reviews WHERE review_id = ?", [i]).fetchone()
                 if row:
-                    with st.expander(f"{i}: {row[1]} stars, {'verified' if row[2] else 'not verified'}, {row[3]}"):
+                    with st.expander(f"{i}: {row[1]} {'star' if row[1] == 1 else 'stars'}, {'verified' if row[2] else 'not verified'}, {row[3]}"):
                         st.caption(row[0])
                         st.text(f"{row[4]}\n\n{row[5]}")
     with st.expander("How the agent got there"):
