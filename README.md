@@ -13,6 +13,7 @@ Ask a product question in plain English. The agent queries a database of 11,112 
 | Held-out questions, run once at the end | **43 of 43 passed** (95% interval 92% to 100%) |
 | Held-out answers with an unsupported citation, judged by a second model | 0 of 18 |
 | Average per question | $0.023, 9 seconds |
+| Complaint tagging, F1 against 50 human-labelled reviews | **LLM 0.91**, keyword rules 0.69 |
 
 Run in December 2026 with Claude Sonnet 5.6 as the agent and Claude Haiku 5.5 as the citation checker. Full results: [`eval/agent_results_final.md`](eval/agent_results_final.md).
 
@@ -20,7 +21,7 @@ A later check of every cited review found one misleading citation that the secon
 
 Built with Claude as a coding assistant.
 
-**What this does and does not show.** The questions cover one dataset and were written with the same AI assistant that helped build the agent, so they show that it handles the kinds of question it was designed for. A perfect score also means the test cannot show where the agent breaks. Harder questions written by someone else are the next step. The LLM complaint tagger has not been scored yet.
+**What this does and does not show.** The questions cover one dataset and were written with the same AI assistant that helped build the agent, so they show that it handles the kinds of question it was designed for. A perfect score also means the test cannot show where the agent breaks. Harder questions written by someone else are the next step. The complaint tagging scores rest on 50 reviews labelled by one person.
 
 ### How the test improved
 
@@ -116,22 +117,22 @@ python src/analyze.py --source llm       # rebuild the dashboard and memo from L
 
 ## How good are the tags?
 
-**Accuracy has not been measured yet.** That needs human labels:
+I labelled 50 reviews by hand before seeing any tagger's answers, then scored both taggers against my labels.
 
-1. Open `eval/label_reviews.html` and label the 200 reviews.
-2. Save the download as `eval/human_labels.csv`.
-3. Run `python src/evaluate.py`. It rewrites `eval/results.md` with precision, recall, F1 and a 95% interval.
+| Tagger | Precision | Recall | F1 (95% interval) | All tags right |
+|---|---|---|---|---|
+| Keyword rules | 0.80 | 0.60 | 0.69 (0.60 to 0.76) | 42% of reviews |
+| Claude Haiku 5.5 | 0.89 | 0.94 | **0.91 (0.87 to 0.96)** | 78% of reviews |
 
-**The evaluation uses two separate sets:**
+- **The rules miss about 4 in 10 complaints.** They have no pattern for lines like "So hot I couldn't use it except to thaw ice in my freezer."
+- **The LLM's gain is mostly recall.** On safety and size complaints the rules did about as well, though those rest on only 7 and 5 reviews.
+- **A fresh sample mattered.** On reviews read before the rules were written, the rules scored 0.77 against Claude's tags. That flattered them.
 
-| Set | Reviews | Use |
-|---|---|---|
-| Development | 241 reviews read before the rules were written, listed in `eval/dev_ids.csv` | Adjusting rules and prompts |
-| Held-out | 200 drawn at random from the other low-star reviews | Scoring only |
+Full results by tag: [`eval/tagger_results_final.md`](eval/tagger_results_final.md).
 
-To keep the scores honest, do not change the rules or the prompt after looking at held-out results. If you do, draw a new held-out sample by changing `TEST_SEED`. `evaluate.py` refuses labels from the development set.
+**What still uses the keyword rules:** the dashboard, the memo and the agent's complaint counts. The agent was tested with those tags, so switching it to LLM tags means testing it again. That is the planned next version. Expect counts to rise, because the rules miss complaints.
 
-Until labels exist, `eval/results.md` shows only how far the rules agree with tags Claude assigned to 200 of the development reviews in a chat (`eval/tags_claude_chat.csv`).
+**How the reviews were split:** 241 reviews were read while the rules were being written (`eval/dev_ids.csv`). The 50 scored here are the first of 200 drawn at random from the rest. To add labels, open `eval/label_reviews.html` after running `python run.py`, save the download as `eval/human_labels.csv` and run `python src/evaluate.py`, which refuses reviews from the first group.
 
 ## Limits
 
