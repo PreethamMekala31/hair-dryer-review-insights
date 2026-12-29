@@ -2,7 +2,7 @@
 
 ![Project thumbnail](assets/thumbnail.png)
 
-Ask a product question in plain English. The agent queries a database of 11,112 Amazon hair dryer reviews, retrieves and reads the relevant ones, and answers with citations. Plain code then checks its answer.
+Ask a product question in plain English. The agent queries a database of 11,112 Amazon hair dryer reviews, retrieves and reads the relevant ones, and answers with citations. Code and a second model then check its answer.
 
 ## Results
 
@@ -30,7 +30,7 @@ Built with Claude as a coding assistant.
 ## The agent
 
 ```
-question -> Claude picks a tool -> code runs it -> Claude reads the result -> ... -> answer -> checks -> user
+question -> pick a tool -> run it -> read the result -> repeat -> answer -> checks -> user
 ```
 
 | Tool | What it does | Safeguard |
@@ -74,7 +74,7 @@ These come from the keyword baseline and are shares of reviews, not failure rate
 
 | Step | File | What it does |
 |---|---|---|
-| Clean | `src/clean.py` | Downloads and checks the raw file, undoes HTML, drops 357 products that are not hair dryers, loads SQLite |
+| Clean | `src/clean.py` | Downloads and checks the raw file, undoes HTML, drops 357 reviews of products that are not hair dryers, loads SQLite |
 | Baseline | `src/tag_rules.py` | Tags complaints with keyword rules |
 | LLM | `src/tag_llm.py` | Tags with Claude, using a fixed list of tags, a cache and error handling |
 | Index | `src/tools.py` | Builds the search index the agent uses |
