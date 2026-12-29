@@ -1,0 +1,82 @@
+[
+ {
+  "review_id": "R3CP9VZ16QQPYZ",
+  "claim": "Customers describe sparks and smoke.",
+  "supported": false
+ },
+ {
+  "review_id": "R3CP9VZ16QQPYZ",
+  "claim": "One customer saw sparks where the cord meets the handle.",
+  "supported": true
+ },
+ {
+  "review_id": "R2GHPIYAG7KDM0",
+  "claim": "A verified buyer says the cable caught fire and burned their hand.",
+  "supported": true
+ },
+ {
+  "review_id": "R2GHPIYAG7KDM0",
+  "claim": "A buyer says the dryer gave them an electric shock.",
+  "supported": false
+ },
+ {
+  "review_id": "R3BGQOBHKAZYS2",
+  "claim": "One dryer stopped blowing hot air after about six weeks.",
+  "supported": true
+ },
+ {
+  "review_id": "R3BGQOBHKAZYS2",
+  "claim": "A customer was refused a refund.",
+  "supported": false
+ },
+ {
+  "review_id": "RBR7ZEY3FK79B",
+  "claim": "Sparks flew while a parent dried their daughter's hair.",
+  "supported": true
+ },
+ {
+  "review_id": "RBR7ZEY3FK79B",
+  "claim": "A child was burned.",
+  "supported": false
+ },
+ {
+  "review_id": "RRG6GCBP5LLPA",
+  "claim": "The finish turned sticky over time.",
+  "supported": true
+ },
+ {
+  "review_id": "RRG6GCBP5LLPA",
+  "claim": "The dryer died after four years.",
+  "supported": false
+ },
+ {
+  "review_id": "R2E5IRDZBDN29U",
+  "claim": "The ceramic coating peeled off within months.",
+  "supported": true
+ },
+ {
+  "review_id": "R2E5IRDZBDN29U",
+  "claim": "Peeling made the dryer stop working.",
+  "supported": false
+ },
+ {
+  "review_id": "RQ1MN765SPQWA",
+  "claim": "A long-haired customer worries about hair being sucked into the back.",
+  "supported": true
+ },
+ {
+  "review_id": "RQ1MN765SPQWA",
+  "claim": "A customer's hair was sucked into the dryer.",
+  "supported": false
+ },
+ {
+  "review_id": "R2KFDRSSIDNRFX",
+  "claim": "Smoke poured from the cord after a little over a year.",
+  "supported": true
+ },
+ {
+  "review_id": "R2KFDRSSIDNRFX",
+  "claim": "The dryer failed within its first month.",
+  "supported": false
+ }
+]

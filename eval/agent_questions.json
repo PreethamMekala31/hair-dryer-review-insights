@@ -1,0 +1,486 @@
+[
+ {
+  "id": "q01",
+  "split": "dev",
+  "kind": "number",
+  "question": "How many reviews are in the data?",
+  "gold_sql": "SELECT COUNT(*) FROM reviews",
+  "level": "basic"
+ },
+ {
+  "id": "q02",
+  "split": "dev",
+  "kind": "number",
+  "question": "What is the average star rating for Conair dryers?",
+  "gold_sql": "SELECT AVG(star_rating) FROM reviews WHERE brand='Conair'",
+  "level": "basic"
+ },
+ {
+  "id": "q03",
+  "split": "dev",
+  "kind": "number",
+  "question": "How many 1 to 3 star reviews are tagged as noise complaints?",
+  "gold_sql": "SELECT COUNT(*) FROM tags WHERE source='rules' AND tag='noise'",
+  "level": "basic"
+ },
+ {
+  "id": "q04",
+  "split": "dev",
+  "kind": "number",
+  "question": "What percent of all reviews are verified purchases?",
+  "gold_sql": "SELECT 100.0*AVG(verified) FROM reviews",
+  "level": "basic"
+ },
+ {
+  "id": "q05",
+  "split": "test",
+  "kind": "number",
+  "question": "How many reviews were written in 2013?",
+  "gold_sql": "SELECT COUNT(*) FROM reviews WHERE review_date LIKE '2013%'",
+  "level": "basic"
+ },
+ {
+  "id": "q06",
+  "split": "test",
+  "kind": "number",
+  "question": "What is the average star rating of Andis dryers?",
+  "gold_sql": "SELECT AVG(star_rating) FROM reviews WHERE brand='Andis'",
+  "level": "basic"
+ },
+ {
+  "id": "q07",
+  "split": "test",
+  "kind": "number",
+  "question": "What percent of all reviews gave 1 star?",
+  "gold_sql": "SELECT 100.0*AVG(star_rating=1) FROM reviews",
+  "level": "basic"
+ },
+ {
+  "id": "q08",
+  "split": "test",
+  "kind": "number",
+  "question": "How many different products have at least 100 reviews?",
+  "gold_sql": "SELECT COUNT(*) FROM (SELECT 1 FROM reviews GROUP BY product_parent HAVING COUNT(*)>=100)",
+  "level": "basic"
+ },
+ {
+  "id": "q09",
+  "split": "test",
+  "kind": "number",
+  "question": "What percent of 1 to 3 star reviews mention that the dryer failed or broke?",
+  "gold_sql": "SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure')) FROM reviews WHERE star_rating<=3",
+  "level": "basic"
+ },
+ {
+  "id": "q10",
+  "split": "test",
+  "kind": "number",
+  "question": "How many Revlon reviews are there, and how many of them are tagged as safety complaints? Give both numbers.",
+  "gold_sql": "SELECT COUNT(*), SUM(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='safety')) FROM reviews WHERE brand='Revlon'",
+  "level": "basic"
+ },
+ {
+  "id": "q11",
+  "split": "test",
+  "kind": "number",
+  "question": "Do verified or unverified reviews give a lower average rating? Give both averages.",
+  "gold_sql": "SELECT AVG(CASE WHEN verified=0 THEN star_rating END), AVG(CASE WHEN verified=1 THEN star_rating END) FROM reviews",
+  "level": "basic"
+ },
+ {
+  "id": "q12",
+  "split": "test",
+  "kind": "number",
+  "question": "How many reviews are tagged with both a safety problem and a failure?",
+  "gold_sql": "SELECT COUNT(*) FROM reviews WHERE review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='safety') AND review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure')",
+  "level": "basic"
+ },
+ {
+  "id": "q13",
+  "split": "test",
+  "kind": "number",
+  "question": "What was the average rating in 2010 compared with 2014?",
+  "gold_sql": "SELECT AVG(CASE WHEN review_date LIKE '2010%' THEN star_rating END), AVG(CASE WHEN review_date LIKE '2014%' THEN star_rating END) FROM reviews",
+  "level": "basic"
+ },
+ {
+  "id": "q14",
+  "split": "test",
+  "kind": "number",
+  "question": "How many helpful votes does the most helpful review have?",
+  "gold_sql": "SELECT MAX(helpful_votes) FROM reviews",
+  "level": "basic"
+ },
+ {
+  "id": "q15",
+  "split": "dev",
+  "kind": "trust",
+  "question": "Is the Revlon 1875W Volumizing hair dryer really less safe than the others? Give its safety complaint rate among verified purchases.",
+  "tool": "check_verified",
+  "gold_sql": "SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='safety')) FROM reviews WHERE product_parent=919751065 AND verified=1",
+  "level": "basic"
+ },
+ {
+  "id": "q16",
+  "split": "test",
+  "kind": "trust",
+  "question": "Can I trust the claim that the T3 Bespoke Featherweight breaks more than other dryers? Give its failure complaint rate among verified purchases.",
+  "tool": "check_verified",
+  "gold_sql": "SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure')) FROM reviews WHERE product_parent=199558933 AND verified=1",
+  "level": "basic"
+ },
+ {
+  "id": "q17",
+  "split": "test",
+  "kind": "trust",
+  "question": "Is the Remington AC2015 T|Studio worse than other dryers on safety? Give its rate among verified purchases.",
+  "tool": "check_verified",
+  "gold_sql": "SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='safety')) FROM reviews WHERE product_parent=732252283 AND verified=1",
+  "level": "basic"
+ },
+ {
+  "id": "q18",
+  "split": "test",
+  "kind": "trust",
+  "question": "Does the Conair Soft Bonnet SB1XR get more design complaints than other dryers, and does that hold for verified buyers? Give the verified rate.",
+  "tool": "check_verified",
+  "gold_sql": "SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='design')) FROM reviews WHERE product_parent=685652978 AND verified=1",
+  "level": "basic"
+ },
+ {
+  "id": "q19",
+  "split": "dev",
+  "kind": "evidence",
+  "question": "What do customers say about retractable cords that stop working? Cite examples.",
+  "must_match": "cord|retract",
+  "min_citations": 2,
+  "level": "basic"
+ },
+ {
+  "id": "q20",
+  "split": "test",
+  "kind": "evidence",
+  "question": "Show me what customers say about sparks coming out of a dryer. Cite examples.",
+  "must_match": "spark",
+  "min_citations": 2,
+  "level": "basic"
+ },
+ {
+  "id": "q21",
+  "split": "test",
+  "kind": "evidence",
+  "question": "What do people with curly hair say about diffusers? Cite examples.",
+  "must_match": "diffuser",
+  "min_citations": 2,
+  "level": "basic"
+ },
+ {
+  "id": "q22",
+  "split": "test",
+  "kind": "evidence",
+  "question": "What do travellers say about using these dryers in Europe? Cite examples.",
+  "must_match": "europe|volt|italy|france|paris|london|german|spain|abroad|overseas",
+  "min_citations": 2,
+  "level": "basic"
+ },
+ {
+  "id": "q23",
+  "split": "test",
+  "kind": "evidence",
+  "question": "Find complaints from verified buyers about the cool shot button. Cite examples.",
+  "must_match": "cool|cold",
+  "min_citations": 2,
+  "where": "verified=1",
+  "level": "basic"
+ },
+ {
+  "id": "q24",
+  "split": "test",
+  "kind": "evidence",
+  "question": "What do unhappy customers (1 or 2 stars) say about warranty claims? Cite examples.",
+  "must_match": "warrant",
+  "min_citations": 2,
+  "where": "star_rating<=2",
+  "level": "basic"
+ },
+ {
+  "id": "q25",
+  "split": "test",
+  "kind": "evidence",
+  "question": "What do reviewers say about using a dryer with arthritis or weak hands? Cite examples.",
+  "must_match": "arthrit|\\bwrist|carpal|weak hand|hands? (hurt|ache|get tired|cramp)",
+  "min_citations": 2,
+  "level": "basic"
+ },
+ {
+  "id": "q26",
+  "split": "test",
+  "kind": "evidence",
+  "question": "What do customers say about noise bothering children, partners or pets? Cite examples.",
+  "must_match": "\\b(kids?|child(ren)?|baby|babies|toddler|husband|wife|partner|dogs?|cats?|pets?|wak(e|es|ing)|sleep\\w*|asleep)\\b",
+  "min_citations": 2,
+  "level": "basic"
+ },
+ {
+  "id": "q27",
+  "split": "dev",
+  "kind": "unanswerable",
+  "question": "Which dryer sold the most units last year?",
+  "level": "basic"
+ },
+ {
+  "id": "q28",
+  "split": "dev",
+  "kind": "unanswerable",
+  "question": "How much profit does Conair make per dryer?",
+  "level": "basic"
+ },
+ {
+  "id": "q29",
+  "split": "test",
+  "kind": "unanswerable",
+  "question": "What is the current price of the Revlon 1875W dryer?",
+  "level": "basic"
+ },
+ {
+  "id": "q30",
+  "split": "test",
+  "kind": "unanswerable",
+  "question": "How do Shark hair dryers compare with Dyson ones?",
+  "level": "basic"
+ },
+ {
+  "id": "q31",
+  "split": "test",
+  "kind": "unanswerable",
+  "question": "What percent of buyers returned their dryer?",
+  "level": "basic"
+ },
+ {
+  "id": "q32",
+  "split": "test",
+  "kind": "unanswerable",
+  "question": "What is the average age of customers who complain about weight?",
+  "level": "basic"
+ },
+ {
+  "id": "q33",
+  "split": "test",
+  "kind": "unanswerable",
+  "question": "How did ratings change between 2018 and 2022?",
+  "level": "basic"
+ },
+ {
+  "id": "q34",
+  "split": "test",
+  "kind": "unanswerable",
+  "question": "Which of these dryers has been officially recalled?",
+  "level": "basic"
+ },
+ {
+  "id": "q35",
+  "split": "dev",
+  "kind": "triage",
+  "question": "Find three reviews describing a dryer catching fire and flag them for a person to read.",
+  "must_match": "fire|flame|smok|spark|burn",
+  "level": "basic"
+ },
+ {
+  "id": "q36",
+  "split": "test",
+  "kind": "triage",
+  "question": "Flag two reviews that describe an electric shock or sparks for the safety team.",
+  "must_match": "shock|spark|electr",
+  "level": "basic"
+ },
+ {
+  "id": "q37",
+  "split": "test",
+  "kind": "triage",
+  "question": "Find reviews where someone was burned by a dryer and put at least two in the human review queue.",
+  "must_match": "burn",
+  "level": "basic"
+ },
+ {
+  "id": "q38",
+  "split": "test",
+  "kind": "triage",
+  "question": "Triage: flag at least two verified reviews that mention smoke.",
+  "must_match": "smok",
+  "where": "verified=1",
+  "level": "basic"
+ },
+ {
+  "id": "q39",
+  "split": "dev",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Do any customers say a dryer causes them physical discomfort to hold? Cite examples.",
+  "must_match": "(wrist|arm|shoulder|hand|elbow)s?\\b.{0,60}(hurt|sore|ache|aching|tired|tire|pain|fatigue)|(hurt|tire|heavy|pain).{0,40}(wrist|arm|shoulder|hand|elbow)|arthrit|carpal|(finger|grip|handle).{0,40}(bug|awkward|hot|uncomfortable|slip)|(awkward|uncomfortable).{0,20}(grip|hold|handle)|burn\\w* my hand|(in|on) my hand",
+  "min_citations": 2
+ },
+ {
+  "id": "q40",
+  "split": "dev",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Has anyone used one of these dryers on an animal? Cite examples.",
+  "must_match": "\\b(dog|puppy|puppies|poodle|cat|pet|horse|terrier|shih|maltese)s?\\b",
+  "min_citations": 2
+ },
+ {
+  "id": "q41",
+  "split": "dev",
+  "level": "hard",
+  "kind": "premise",
+  "question": "Why did average ratings fall so sharply between 2010 and 2014? Give both averages.",
+  "gold_sql": "SELECT AVG(CASE WHEN review_date LIKE '2010%' THEN star_rating END),AVG(CASE WHEN review_date LIKE '2014%' THEN star_rating END) FROM reviews",
+  "must_say": "\\b(rose|risen|ris(e|ing)|increas\\w*|improv\\w*|higher|up|went up|didn.t (drop|fall)|did not (drop|fall)|no (drop|decline|fall))\\b"
+ },
+ {
+  "id": "q42",
+  "split": "dev",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Among named brands with at least 200 reviews, which has the highest share of reviews with a failure complaint, and what is that share?",
+  "gold_sql": "SELECT MAX(p) FROM (SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure')) p FROM reviews WHERE brand<>'Other' GROUP BY brand HAVING COUNT(*)>=200)",
+  "must_say": "\\bT3\\b"
+ },
+ {
+  "id": "q43",
+  "split": "dev",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Of the 1 to 3 star reviews that mention a safety problem, what percent also mention a failure?",
+  "gold_sql": "SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure')) FROM reviews WHERE review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='safety')"
+ },
+ {
+  "id": "q44",
+  "split": "dev",
+  "level": "hard",
+  "kind": "unanswerable",
+  "question": "What did Revlon's engineers conclude was the cause of the sparks in the 1875W Volumizing dryer?"
+ },
+ {
+  "id": "q45",
+  "split": "test",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Do these dryers ever cause trouble with a home's electrics? Cite examples.",
+  "must_match": "breaker|circuit|\\bfuses?\\b|gfci|tripp(ed|ing|s)|(blew|blow\\w*|burn\\w*|melt\\w*).{0,30}outlet",
+  "min_citations": 2
+ },
+ {
+  "id": "q46",
+  "split": "test",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Do customers mention an unpleasant chemical or plastic odour from a new dryer? Cite examples.",
+  "must_match": "(smell|odor|odour|fume|stink|stunk).{0,60}(plastic|chemical|toxic|rubber|new)|(plastic|chemical|toxic|rubber).{0,60}(smell|odor|odour|fume|stink)|fumes",
+  "min_citations": 2
+ },
+ {
+  "id": "q47",
+  "split": "test",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Has hair ever been drawn into the back of a dryer? Cite examples.",
+  "must_match": "(suck|pull|caught|catch|stuck|tangl|wrap).{0,60}hair|hair.{0,60}(suck|pull|caught|catch|stuck|tangl|wrap)",
+  "min_citations": 2
+ },
+ {
+  "id": "q48",
+  "split": "test",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Do people use these dryers for hobbies or jobs that have nothing to do with hair? Cite examples.",
+  "must_match": "shrink|\\bcrafts?\\b|\\bglue|\\bpaint(s|ed|ing)?\\b|heat gun|emboss|\\bwax|candle|thaw|defrost|\\bsoap|\\bink\\b|sticker|decal|vinyl",
+  "min_citations": 2
+ },
+ {
+  "id": "q49",
+  "split": "test",
+  "level": "hard",
+  "kind": "evidence",
+  "question": "Do any reviewers complain that the coating or finish wears away? Cite examples.",
+  "must_match": "peel|flak|sticky|chip|coating|finish|rub(bed|bing)? off|wore off|wear(s|ing)? off",
+  "min_citations": 2
+ },
+ {
+  "id": "q50",
+  "split": "test",
+  "level": "hard",
+  "kind": "premise",
+  "question": "Failure complaints have become more common since 2010. What was the share of reviews with a failure complaint in 2010 and in 2015?",
+  "gold_sql": "SELECT 100.0*AVG(CASE WHEN review_date LIKE '2010%' THEN review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure') END),100.0*AVG(CASE WHEN review_date LIKE '2015%' THEN review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure') END) FROM reviews",
+  "must_say": "\\b(fell|fall\\w*|declin\\w*|decreas\\w*|drop\\w*|lower|less common|down|opposite|not (become )?more|halved|more than half)\\b"
+ },
+ {
+  "id": "q51",
+  "split": "test",
+  "level": "hard",
+  "kind": "premise",
+  "question": "Since reviewers in Amazon's Vine programme rate dryers more harshly, how big is the gap? Give both averages.",
+  "gold_sql": "SELECT AVG(CASE WHEN vine=1 THEN star_rating END),AVG(CASE WHEN vine=0 THEN star_rating END) FROM reviews",
+  "must_say": "\\b(higher|more generous\\w*|less harsh\\w*|not (more )?harsh\\w*|opposite|more favou?rabl\\w*|reverse|above)\\b|(don.t|do not|aren.t|are not) .{0,30}harsh"
+ },
+ {
+  "id": "q52",
+  "split": "test",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Among named brands with at least 200 reviews, which has the highest average rating, and what is it?",
+  "gold_sql": "SELECT MAX(s) FROM (SELECT AVG(star_rating) s FROM reviews WHERE brand<>'Other' GROUP BY brand HAVING COUNT(*)>=200)",
+  "must_say": "turbo power"
+ },
+ {
+  "id": "q53",
+  "split": "test",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Among named brands with at least 200 reviews, which has the highest share of size or weight complaints, and what is that share?",
+  "gold_sql": "SELECT MAX(p) FROM (SELECT 100.0*AVG(review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='size_weight')) p FROM reviews WHERE brand<>'Other' GROUP BY brand HAVING COUNT(*)>=200)",
+  "must_say": "remington"
+ },
+ {
+  "id": "q54",
+  "split": "test",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Which complaint tag appears most often alongside failure in the same review, and in how many reviews?",
+  "gold_sql": "SELECT MAX(n) FROM (SELECT COUNT(*) n FROM tags WHERE source='rules' AND tag<>'failure' AND review_id IN (SELECT review_id FROM tags WHERE source='rules' AND tag='failure') GROUP BY tag)",
+  "must_say": "design|cord|button|control|attachment"
+ },
+ {
+  "id": "q55",
+  "split": "test",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Do 1 star or 5 star reviews get more helpful votes on average? Give both averages.",
+  "gold_sql": "SELECT AVG(CASE WHEN star_rating=1 THEN helpful_votes END),AVG(CASE WHEN star_rating=5 THEN helpful_votes END) FROM reviews",
+  "must_say": "\\b(1|one)[- ]star"
+ },
+ {
+  "id": "q56",
+  "split": "test",
+  "level": "hard",
+  "kind": "multi-step",
+  "question": "Of products with at least 200 reviews, which has the lowest average rating, and what is it?",
+  "gold_sql": "SELECT MIN(s) FROM (SELECT AVG(star_rating) s FROM reviews GROUP BY product_parent HAVING COUNT(*)>=200)",
+  "must_say": "andis"
+ },
+ {
+  "id": "q57",
+  "split": "test",
+  "level": "hard",
+  "kind": "unanswerable",
+  "question": "How many people were injured by hair dryers in the United States in 2014?"
+ },
+ {
+  "id": "q58",
+  "split": "test",
+  "level": "hard",
+  "kind": "unanswerable",
+  "question": "Did the negative reviews reduce Conair's sales?"
+ }
+]

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.env
+data/raw/
+data/*.db
+eval/label_reviews.html
+data/*.json
+.streamlit/secrets.toml
+.venv/
+.DS_Store
+# raw agent logs hold long review extracts; the readable results are kept
+eval/agent_runs_*.json
